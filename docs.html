@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs & Live Demos — Sunny Saurabh</title>
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-card: #0f1623;
+      --bg-sidebar: #0c121e;
+      --bg-hover: #162033;
+      --border-color: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-emerald: #34d399;
+      --accent-emerald-bg: rgba(16, 185, 129, 0.1);
+      --accent-emerald-border: rgba(16, 185, 129, 0.25);
+      --accent-sky: #38bdf8;
+      --accent-sky-bg: rgba(14, 165, 233, 0.1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-name {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .brand-name:hover {
+      color: var(--accent-emerald);
+    }
+
+    .divider {
+      color: #475569;
+    }
+
+    .badge-nav {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-emerald);
+      background-color: var(--accent-emerald-bg);
+      border: 1px solid var(--accent-emerald-border);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .home-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    /* Page Hero */
+    main {
+      padding-top: 40px;
+      padding-bottom: 64px;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 28px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-emerald);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: var(--text-primary);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Headers */
+    .section-block {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .dot-emerald {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      display: inline-block;
+    }
+
+    .dot-sky {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-sky);
+      display: inline-block;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Live Demos Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .tag-emerald {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-emerald);
+      background-color: var(--accent-emerald-bg);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .tag-sky {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-sky);
+      background-color: var(--accent-sky-bg);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .version {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      background-color: #1e293b;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .link-emerald {
+      color: var(--accent-emerald);
+    }
+
+    .link-emerald:hover {
+      color: #6ee7b7;
+    }
+
+    .link-sky {
+      color: var(--accent-sky);
+    }
+
+    .link-sky:hover {
+      color: #7dd3fc;
+    }
+
+    /* Knowledge Base / Multi-Topic Docs Workspace */
+    .docs-workspace {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .docs-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Sidebar Index */
+    .docs-sidebar {
+      background-color: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      position: sticky;
+      top: 84px;
+    }
+
+    @media (max-width: 840px) {
+      .docs-sidebar {
+        position: static;
+      }
+    }
+
+    .search-input {
+      width: 100%;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-emerald);
+    }
+
+    .topic-group {
+      margin-bottom: 18px;
+    }
+
+    .topic-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .topic-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .doc-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .doc-nav-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .doc-nav-btn.active {
+      background-color: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald-border);
+      color: var(--accent-emerald);
+      font-weight: 500;
+    }
+
+    /* Right Document Reader Pane */
+    .doc-reader {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 32px;
+      min-height: 460px;
+    }
+
+    @media (max-width: 600px) {
+      .doc-reader {
+        padding: 20px;
+      }
+    }
+
+    .doc-article {
+      display: none;
+    }
+
+    .doc-article.active {
+      display: block;
+    }
+
+    .doc-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .doc-category-badge {
+      color: var(--accent-sky);
+      background-color: var(--accent-sky-bg);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .doc-updated {
+      color: var(--text-muted);
+    }
+
+    .doc-article h2 {
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .doc-article h3 {
+      color: var(--text-primary);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .doc-article h4 {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    .doc-article p {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .doc-article ul, .doc-article ol {
+      margin-left: 20px;
+      margin-bottom: 16px;
+      font-size: 0.925rem;
+    }
+
+    .doc-article li {
+      margin-bottom: 8px;
+    }
+
+    .doc-article code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background-color: #1e293b;
+      color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Code Blocks with Copy Header */
+    .code-wrapper {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin: 12px 0 18px 0;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      background-color: #0d1320;
+      border-bottom: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid #334155;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    pre {
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .code-box {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    .code-comment {
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .code-cmd {
+      color: var(--accent-emerald);
+    }
+
+    .callout-box {
+      background-color: rgba(56, 189, 248, 0.06);
+      border-left: 3px solid var(--accent-sky);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+      font-size: 0.875rem;
+    }
+
+    .callout-title {
+      color: var(--accent-sky);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <a href="./index.html" class="brand-name">Sunny Saurabh</a>
+        <span class="divider">/</span>
+        <span class="badge-nav">Docs &amp; Demos</span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#demos" class="nav-link">Live Demos</a>
+        <a href="#docs-hub" class="nav-link">Docs Hub</a>
+        <a href="./index.html" class="home-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Page Header -->
+    <section class="hero">
+      <p class="eyebrow">03 // Self-Created Tools, Architecture &amp; Live Demos</p>
+      <h1>Engineering Docs &amp; Interactive Demos</h1>
+      <p class="subtitle">
+        Modular knowledge base, architecture runbooks, and interactive sandboxes organized by topic. Select any document from the sidebar to read full implementation notes.
+      </p>
+    </section>
+
+    <!-- Live Demos Section -->
+    <section id="demos" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="dot-emerald"></span>
+          Live Demos &amp; Open-Source Tools
+        </h2>
+        <span class="section-tag">INTERACTIVE SANDBOXES</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Demo Card 1 -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag-emerald">FinOps &amp; AWS</span>
+              <span class="version">DEMO 01</span>
+            </div>
+            <h3>CapacityAnalyzer CLI &amp; Dashboard</h3>
+            <p>
+              Automated AWS EKS/EC2 right-sizing and capacity telemetry analyzer with automated remediation playbooks.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Boto3</span>
+              <span class="tech-pill">EKS</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="#docs-hub" onclick="openDoc('doc-k8s-capacity')" class="link-emerald">Open Related Doc →</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="link-sky">Launch Demo ↗</a>
+          </div>
+        </article>
+
+        <!-- Demo Card 2 -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag-sky">AI Governance &amp; MCP</span>
+              <span class="version">DEMO 02</span>
+            </div>
+            <h3>GitHub PR Security &amp; Policy Sanitizer</h3>
+            <p>
+              Model Context Protocol (MCP) server and GitHub Check Run pipeline combining static analysis pre-filtering with LLM synthesis.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">MCP</span>
+              <span class="tech-pill">OPA</span>
+              <span class="tech-pill">GitHub Actions</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="#docs-hub" onclick="openDoc('doc-ai-pr-sanitizer')" class="link-emerald">Open Related Doc →</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="link-sky">Launch Demo ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Multi-Topic Documentation Workspace -->
+    <section id="docs-hub" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="dot-sky"></span>
+          Topic Documentation &amp; Runbooks
+        </h2>
+        <span class="section-tag">MULTI-DOC READER</span>
+      </div>
+
+      <div class="docs-workspace">
+        <!-- Left Sidebar: Topic Categories & Document Links -->
+        <aside class="docs-sidebar">
+          <input
+            type="text"
+            id="docSearch"
+            class="search-input"
+            placeholder="Filter docs by title or topic..."
+            onkeyup="filterDocs()"
+          />
+
+          <!-- TOPIC 1: Kubernetes & Cloud Governance -->
+          <div class="topic-group" data-topic="Kubernetes & Cloud Security RBAC">
+            <div class="topic-label">
+              <span>Topic 01 // Kubernetes &amp; Cloud</span>
+            </div>
+            <button class="doc-nav-btn active" data-target="doc-k8s-users" onclick="openDoc('doc-k8s-users')">
+              Add New Users &amp; Groups to Kubernetes Cluster
+            </button>
+            <button class="doc-nav-btn" data-target="doc-k8s-capacity" onclick="openDoc('doc-k8s-capacity')">
+              EKS Capacity &amp; FinOps Automation
+            </button>
+            <button class="doc-nav-btn" data-target="doc-k8s-opa" onclick="openDoc('doc-k8s-opa')">
+              OPA Ingress &amp; Guardrail Policies
+            </button>
+            <button class="doc-nav-btn" data-target="doc-k8s-template" onclick="openDoc('doc-k8s-template')">
+              [Placeholder] Add New K8s Doc
+            </button>
+          </div>
+
+          <!-- TOPIC 2: AI Agents & DevOps Automation -->
+          <div class="topic-group" data-topic="AI & DevOps Automation">
+            <div class="topic-label">
+              <span>Topic 02 // AI &amp; Automation</span>
+            </div>
+            <button class="doc-nav-btn" data-target="doc-ai-pr-sanitizer" onclick="openDoc('doc-ai-pr-sanitizer')">
+              MCP Pull Request Sanitizer
+            </button>
+            <button class="doc-nav-btn" data-target="doc-ai-rag-bot" onclick="openDoc('doc-ai-rag-bot')">
+              Tier-1 RAG Slack Responder
+            </button>
+          </div>
+
+          <!-- TOPIC 3: Placeholder Topic for Future Docs -->
+          <div class="topic-group" data-topic="SRE & Observability">
+            <div class="topic-label">
+              <span>Topic 03 // SRE &amp; Runbooks</span>
+            </div>
+            <button class="doc-nav-btn" data-target="doc-sre-template" onclick="openDoc('doc-sre-template')">
+              [Placeholder] Incident RCA Template
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Reader Pane: Individual Document Articles -->
+        <div class="doc-reader">
+
+          <!-- ========================================================= -->
+          <!-- DOC 0: Add New Users & Groups to Kubernetes Cluster       -->
+          <!-- ========================================================= -->
+          <article id="doc-k8s-users" class="doc-article active">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
+              <span class="doc-updated">Doc ID: K8S-001 • X.509 Client Auth &amp; RBAC</span>
+            </div>
+            <h2>Add New Users &amp; Groups to Kubernetes Cluster</h2>
+            <p>
+              Complete operational guide for onboarding individual users and RBAC groups into a Kubernetes cluster using native X.509 client certificates, Kubernetes <code>CertificateSigningRequest</code> (CSR) approval, standalone kubeconfig generation, and automated Bash provisioning.
+            </p>
+
+            <h3>Part 1: Add a Single User to a Kubernetes Cluster</h3>
+
+            <h4>1. Generate a Private Key for the User</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>openssl genrsa -out dev-user.key 2048</pre>
+            </div>
+
+            <h4>2. Create a CSR (Certificate Signing Request)</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>openssl req -new -key dev-user.key -out dev-user.csr -subj "/CN=dev-user"</pre>
+            </div>
+
+            <h4>3. Base64-Encode the CSR</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>cat dev-user.csr | base64 | tr -d "
+"</pre>
+            </div>
+
+            <h4>4. Create a Kubernetes CertificateSigningRequest Manifest</h4>
+            <p>Embed the single-line base64-encoded CSR string inside <code>dev-user-csr.yaml</code>:</p>
+            <div class="code-wrapper">
+              <div class="code-header"><span>yaml — dev-user-csr.yaml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>cat &lt;&lt;EOF &gt; dev-user-csr.yaml
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  name: dev-user-csr
+spec:
+  request: $(cat dev-user.csr | base64 | tr -d "
+")
+  signerName: kubernetes.io/kube-apiserver-client
+  expirationSeconds: 86400  # one day
+  usages:
+  - digital signature
+  - key encipherment
+  - client auth
+EOF</pre>
+            </div>
+
+            <h4>5. Apply, Inspect, and Approve the CSR</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre># Submit the CSR to the Kubernetes API server
+kubectl apply -f dev-user-csr.yaml
+
+# Verify CSR status
+kubectl describe csr dev-user-csr
+
+# Approve the CSR
+kubectl certificate approve dev-user-csr</pre>
+            </div>
+
+            <h4>6. Extract the Signed Client Certificate</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>kubectl get csr dev-user-csr -o jsonpath='{.status.certificate}' | base64 -d &gt; dev-user.crt</pre>
+            </div>
+
+            <h4>7. Build a Standalone Kubeconfig File</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre># Extract cluster name, API endpoint, and CA certificate from your admin context
+CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
+SERVER_URL=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
+kubectl config view --raw --minify -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' | base64 -d &gt; ca.crt
+
+# Add cluster details to new kubeconfig
+kubectl config --kubeconfig=dev-user.kubeconfig set-cluster "$CLUSTER_NAME"   --server="$SERVER_URL" --certificate-authority=ca.crt --embed-certs=true
+
+# Add user credentials to new kubeconfig
+kubectl config --kubeconfig=dev-user.kubeconfig set-credentials dev-user   --client-certificate=dev-user.crt --client-key=dev-user.key --embed-certs=true
+
+# Create and activate context defaulting to the 'dev' namespace
+kubectl config --kubeconfig=dev-user.kubeconfig set-context dev-context   --cluster="$CLUSTER_NAME" --namespace=dev --user=dev-user
+kubectl config --kubeconfig=dev-user.kubeconfig use-context dev-context</pre>
+            </div>
+
+            <h4>8. Create Role &amp; RoleBinding and Verify Access</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre># 1. Create a standard Role inside the 'dev' namespace
+cat &lt;&lt;EOF | kubectl apply -f -
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dev-namespace-role
+  namespace: dev
+rules:
+- apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+  resources: ["pods", "deployments", "services", "configmaps", "secrets", "jobs", "ingresses"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+EOF
+
+# 2. Bind dev-user to this specific Role
+kubectl create rolebinding dev-user-binding   --role=dev-namespace-role --user=dev-user --namespace=dev
+
+# 3. Verify permissions (Should output "yes", then "no")
+kubectl --kubeconfig=dev-user.kubeconfig auth can-i create deployments -n dev
+kubectl --kubeconfig=dev-user.kubeconfig auth can-i get pods -n kube-system
+
+# 4. Clean up temporary local files (keep dev-user.kubeconfig to share)
+rm -f dev-user.key dev-user.csr dev-user.crt ca.crt</pre>
+            </div>
+
+            <h3>Part 2: How X.509 Certificate Authentication Works</h3>
+            <ol>
+              <li><strong>Cluster Bootstrapping:</strong> The Cluster Root CA key pair is created during cluster setup. <code>kube-controller-manager</code> holds the CA Private Key (to sign requests), and <code>kube-apiserver</code> holds the CA Public Certificate (<code>ca.crt</code>) to verify incoming client certificates.</li>
+              <li><strong>User Key &amp; CSR Generation:</strong> The user generates a private key (<code>dev-user.key</code>) and a CSR file (<code>dev-user.csr</code>).</li>
+              <li><strong>CSR Submission &amp; Approval:</strong> You submit the CSR with <code>signerName: kubernetes.io/kube-apiserver-client</code> and approve it.</li>
+              <li><strong>Signing:</strong> The <code>csrsigning</code> controller inside <code>kube-controller-manager</code> signs the CSR using the cluster root CA private key and writes the signed certificate to <code>.status.certificate</code>.</li>
+              <li><strong>Authentication:</strong> When the user runs <code>kubectl</code>, <code>kube-apiserver</code> verifies the signature against the root CA and extracts the user's <code>CN</code> (Common Name) as username and <code>O</code> (Organization) fields as Kubernetes Groups.</li>
+            </ol>
+
+            <h3>Part 3: Scaling Access with Kubernetes Groups</h3>
+            <p>
+              Creating individual <code>RoleBinding</code> rules for every developer does not scale. Instead, bind RBAC permissions once to a <strong>Group</strong>, and embed the group name in each user's certificate Organization field (<code>/O=&lt;group-name&gt;</code>).
+            </p>
+
+            <h4>1. Bind Permissions to Groups (One-Time Setup)</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre># Namespace-scoped RoleBinding for 'dev-team'
+kubectl create rolebinding dev-team-binding   --role=dev-namespace-role --group=dev-team --namespace=dev
+
+# Cluster-wide read-only ClusterRoleBinding for 'cluster-viewers'
+kubectl create clusterrolebinding cluster-viewers-binding   --clusterrole=view --group=cluster-viewers
+
+# Verify group permissions via impersonation before onboarding users
+kubectl auth can-i create deployments -n dev --as=test-user --as-group=dev-team
+kubectl auth can-i get pods --all-namespaces --as=test-user --as-group=cluster-viewers
+kubectl auth can-i delete pods -n dev --as=test-user --as-group=cluster-viewers</pre>
+            </div>
+
+            <h4>2. Issue Certificates with Single or Multiple Groups</h4>
+            <p>
+              Repeat the <code>/O=</code> attribute in the OpenSSL <code>-subj</code> flag to assign a user to multiple groups simultaneously:
+            </p>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre># Single group example (/O=dev-team)
+openssl genrsa -out alice.key 2048
+openssl req -new -key alice.key -out alice.csr -subj "/CN=alice/O=dev-team"
+
+# Multiple groups example (/O=dev-team/O=cluster-viewers)
+openssl genrsa -out bob.key 2048
+openssl req -new -key bob.key -out bob.csr -subj "/CN=bob/O=dev-team/O=cluster-viewers"
+
+# Verify embedded groups in the signed certificate
+openssl x509 -in bob.crt -noout -subject
+# Output: subject=O = dev-team, O = cluster-viewers, CN = bob</pre>
+            </div>
+
+            <h3>Part 4: Production Bash Script (<code>create-k8s-user.sh</code>)</h3>
+            <p>
+              Use this self-contained script to generate keys, submit and approve the CSR, embed comma-separated groups, package a standalone kubeconfig, and automatically clean up temporary files:
+            </p>
+            <div class="code-wrapper">
+              <div class="code-header"><span>bash — create-k8s-user.sh</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$#" -lt 2 ]; then
+  echo "Usage: $0 &lt;username&gt; &lt;group1,group2,...&gt; [default-namespace]"
+  echo "Example: $0 bob dev-team,cluster-viewers dev"
+  exit 1
+fi
+
+USERNAME="$1"
+GROUPS_CSV="$2"
+DEFAULT_NS="${3:-default}"
+CSR_NAME="${USERNAME}-csr"
+KUBECONFIG_FILE="${USERNAME}.kubeconfig"
+
+# Build the OpenSSL subject string (/CN=user/O=group1/O=group2)
+SUBJECT="/CN=${USERNAME}"
+IFS=',' read -ra GROUP_ARRAY &lt;&lt;&lt; "$GROUPS_CSV"
+for grp in "${GROUP_ARRAY[@]}"; do
+  SUBJECT="${SUBJECT}/O=${grp}"
+done
+
+# Create a secure temporary directory and clean it up automatically on exit
+TMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+echo "1. Generating private key and CSR for '${USERNAME}' (Groups: ${GROUPS_CSV})..."
+openssl genrsa -out "${TMP_DIR}/${USERNAME}.key" 2048 2&gt;/dev/null
+openssl req -new -key "${TMP_DIR}/${USERNAME}.key"   -out "${TMP_DIR}/${USERNAME}.csr"   -subj "$SUBJECT"
+
+# Cross-platform base64 encoding (works on both Linux and macOS)
+CSR_B64=$(base64 &lt; "${TMP_DIR}/${USERNAME}.csr" | tr -d '
+')
+
+echo "2. Submitting and approving Kubernetes CSR '${CSR_NAME}'..."
+kubectl delete csr "$CSR_NAME" --ignore-not-found &gt;/dev/null
+
+cat &lt;&lt;EOF | kubectl apply -f - &gt;/dev/null
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  name: ${CSR_NAME}
+spec:
+  request: ${CSR_B64}
+  signerName: kubernetes.io/kube-apiserver-client
+  expirationSeconds: 8640000 # 100 days
+  usages:
+  - client auth
+EOF
+
+kubectl certificate approve "$CSR_NAME" &gt;/dev/null
+
+# Wait briefly for the controller manager to populate the signed certificate
+CERT_B64=""
+for i in {1..10}; do
+  CERT_B64=$(kubectl get csr "$CSR_NAME" -o jsonpath='{.status.certificate}')
+  if [ -n "$CERT_B64" ]; then
+    break
+  fi
+  sleep 1
+done
+
+if [ -z "$CERT_B64" ]; then
+  echo "Error: Timed out waiting for certificate to be signed."
+  exit 1
+fi
+
+echo "$CERT_B64" | base64 -d &gt; "${TMP_DIR}/${USERNAME}.crt"
+
+echo "3. Building standalone kubeconfig '${KUBECONFIG_FILE}'..."
+CLUSTER_NAME=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
+SERVER_URL=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
+kubectl config view --raw --minify -o jsonpath='{.clusters[0].cluster.certificate-authority-data}'   | base64 -d &gt; "${TMP_DIR}/ca.crt"
+
+kubectl config --kubeconfig="$KUBECONFIG_FILE" set-cluster "$CLUSTER_NAME"   --server="$SERVER_URL"   --certificate-authority="${TMP_DIR}/ca.crt"   --embed-certs=true &gt;/dev/null
+
+kubectl config --kubeconfig="$KUBECONFIG_FILE" set-credentials "$USERNAME"   --client-certificate="${TMP_DIR}/${USERNAME}.crt"   --client-key="${TMP_DIR}/${USERNAME}.key"   --embed-certs=true &gt;/dev/null
+
+kubectl config --kubeconfig="$KUBECONFIG_FILE" set-context "${USERNAME}-context"   --cluster="$CLUSTER_NAME"   --namespace="$DEFAULT_NS"   --user="$USERNAME" &gt;/dev/null
+
+kubectl config --kubeconfig="$KUBECONFIG_FILE" use-context "${USERNAME}-context" &gt;/dev/null
+
+# Clean up the CSR object from the cluster API
+kubectl delete csr "$CSR_NAME" &gt;/dev/null
+
+echo "Success! Created '${KUBECONFIG_FILE}' with default namespace '${DEFAULT_NS}'."</pre>
+            </div>
+
+            <h4>How to Run</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>chmod +x create-k8s-user.sh
+
+# Example 1: Single group with 'dev' as the default namespace
+./create-k8s-user.sh alice dev-team dev
+
+# Example 2: Multiple groups with 'dev' as the default namespace
+./create-k8s-user.sh bob dev-team,cluster-viewers dev</pre>
+            </div>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- DOC 1: EKS Capacity & FinOps Automation                   -->
+          <!-- ========================================================= -->
+          <article id="doc-k8s-capacity" class="doc-article">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
+              <span class="doc-updated">Doc ID: K8S-002 • Updated Dec 2026</span>
+            </div>
+            <h2>Multi-Account EKS Capacity &amp; FinOps Automation</h2>
+            <p>
+              This document outlines the architecture and operational workflow for automating node consolidation, right-sizing workloads, and eliminating idle compute across multi-account AWS EKS clusters.
+            </p>
+
+            <h3>1. Architecture Overview</h3>
+            <ul>
+              <li><strong>Telemetry Collector:</strong> Queries Prometheus / Container Insights metrics for 14-day P95 CPU and memory utilization.</li>
+              <li><strong>Right-Sizing Engine:</strong> Compares actual pod usage against requested limits and flags over-provisioned namespaces.</li>
+              <li><strong>Automated Remediation:</strong> Generates pull requests updating Helm <code>values.yaml</code> resource blocks.</li>
+            </ul>
+
+            <h3>2. Quickstart Command</h3>
+            <div class="code-box">
+              <div class="code-comment"># Run capacity analysis across target EKS cluster</div>
+              <div class="code-cmd">$ python3 capacity_analyzer.py --cluster prod-eks-01 --threshold 0.35 --format markdown</div>
+            </div>
+
+            <div class="callout-box">
+              <div class="callout-title">OPERATIONAL NOTE</div>
+              Always validate VPA recommendations in <code>Off</code> (recommendation-only) mode for 7 days before enabling automated PR creation on stateful workloads.
+            </div>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- DOC 2: OPA Ingress & Guardrail Policies                   -->
+          <!-- ========================================================= -->
+          <article id="doc-k8s-opa" class="doc-article">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
+              <span class="doc-updated">Doc ID: K8S-003 • Updated Dec 2026</span>
+            </div>
+            <h2>OPA Ingress &amp; Policy-as-Code Guardrails</h2>
+            <p>
+              Standardized Open Policy Agent (OPA) Gatekeeper constraints and CI/CD pre-flight checks used to enforce ingress access logging and container security contexts across 15,000+ namespaces.
+            </p>
+
+            <h3>1. Enforced Policy Controls</h3>
+            <ul>
+              <li><strong>Mandatory Access Logging:</strong> Rejects ALB/NGINX Ingress manifests missing access log annotations.</li>
+              <li><strong>Non-Root Execution:</strong> Blocks pods running as UID 0 or requesting privileged escalation.</li>
+              <li><strong>Resource Boundaries:</strong> Ensures every container defines explicit memory limits and CPU requests.</li>
+            </ul>
+
+            <h3>2. Local CI Validation</h3>
+            <div class="code-box">
+              <div class="code-comment"># Validate manifests locally using Conftest before pushing a PR</div>
+              <div class="code-cmd">$ conftest test k8s/manifests/ --policy ./policies/ingress-guardrails.rego</div>
+            </div>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- DOC 3: Placeholder Template for Additional Topic Docs     -->
+          <!-- ========================================================= -->
+          <article id="doc-k8s-template" class="doc-article">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
+              <span class="doc-updated">Doc ID: K8S-004 • Template Placeholder</span>
+            </div>
+            <h2>[Placeholder] Topic Document Title</h2>
+            <p>
+              Duplicate this <code>&lt;article id="doc-your-id" class="doc-article"&gt;</code> block and add a matching button in the left sidebar whenever you want to publish a new document under this topic.
+            </p>
+
+            <h3>1. Problem Statement &amp; Context</h3>
+            <p>
+              Describe the infrastructure challenge, system bottleneck, or architectural goal addressed by this document.
+            </p>
+
+            <h3>2. Implementation Steps</h3>
+            <ul>
+              <li><strong>Step 1:</strong> Prerequisites and IAM / RBAC permissions required.</li>
+              <li><strong>Step 2:</strong> Configuration deployment via Terraform or Helm.</li>
+              <li><strong>Step 3:</strong> Verification metrics, alerts, and rollback procedure.</li>
+            </ul>
+
+            <h3>3. Commands / Configuration Snippet</h3>
+            <div class="code-box">
+              <div class="code-comment"># Replace with your CLI command, YAML manifest, or Terraform snippet</div>
+              <div class="code-cmd">$ kubectl get pods -n production -o wide</div>
+            </div>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- DOC 4: MCP Pull Request Sanitizer                         -->
+          <!-- ========================================================= -->
+          <article id="doc-ai-pr-sanitizer" class="doc-article">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 02 // AI &amp; Automation</span>
+              <span class="doc-updated">Doc ID: AI-001 • Updated Dec 2026</span>
+            </div>
+            <h2>MCP-Powered GitHub PR Security &amp; Policy Sanitizer</h2>
+            <p>
+              Architecture specification for a hybrid Pull Request reviewer that combines deterministic static analysis (Checkov, Trivy, OPA) with a Model Context Protocol (MCP) LLM synthesis layer.
+            </p>
+
+            <h3>1. Pipeline Stages</h3>
+            <ul>
+              <li><strong>Semantic Diff Extraction:</strong> Filters PR changes to isolate Terraform, Dockerfile, and Kubernetes YAML diffs.</li>
+              <li><strong>Deterministic Pre-Filter:</strong> Runs local linters first so LLM tokens are spent only on contextual synthesis and remediation diffs.</li>
+              <li><strong>GitHub Check Run Output:</strong> Posts inline annotations and suggested fixes directly on the PR.</li>
+            </ul>
+
+            <h3>2. Local MCP Server Execution</h3>
+            <div class="code-box">
+              <div class="code-comment"># Start the MCP sanitizer server in local audit mode</div>
+              <div class="code-cmd">$ python3 -m mcp_pr_sanitizer --repo SSaurabhIO/infra-live --pr 42</div>
+            </div>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- DOC 5: Tier-1 RAG Slack Responder                         -->
+          <!-- ========================================================= -->
+          <article id="doc-ai-rag-bot" class="doc-article">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 02 // AI &amp; Automation</span>
+              <span class="doc-updated">Doc ID: AI-002 • Updated Dec 2026</span>
+            </div>
+            <h2>Tier-1 Engineering Support RAG Slack Bot</h2>
+            <p>
+              Design notes for an automated Slack responder indexed over 600+ verified internal runbooks, Confluence pages, and READMEs to deflect repetitive developer support queries.
+            </p>
+
+            <h3>1. Retrieval &amp; Guardrail Workflow</h3>
+            <ul>
+              <li><strong>Chunking &amp; Metadata Tagging:</strong> Splits runbooks by H2/H3 headers while preserving service owner and last-verified timestamps.</li>
+              <li><strong>Confidence Thresholding:</strong> Falls back cleanly to the on-call SRE rotation if cosine similarity falls below 0.78.</li>
+              <li><strong>Citation Enforcement:</strong> Every Slack reply includes direct links to the source KB articles.</li>
+            </ul>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- DOC 6: Placeholder Template for SRE Topic                 -->
+          <!-- ========================================================= -->
+          <article id="doc-sre-template" class="doc-article">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 03 // SRE &amp; Runbooks</span>
+              <span class="doc-updated">Doc ID: SRE-001 • Template Placeholder</span>
+            </div>
+            <h2>[Placeholder] Blameless Incident RCA &amp; 5-Is Runbook</h2>
+            <p>
+              Use this template for documenting post-incident reviews, SLO burn-rate alerts, and production troubleshooting playbooks.
+            </p>
+
+            <h3>1. 5-Is Triage Framework</h3>
+            <ul>
+              <li><strong>Identify:</strong> Symptoms, customer impact, and violated SLIs.</li>
+              <li><strong>Isolate:</strong> Blast radius, affected AWS accounts, regions, or EKS clusters.</li>
+              <li><strong>Investigate:</strong> Timeline of deploys, config changes, and root cause evidence.</li>
+              <li><strong>Implement:</strong> Immediate mitigation and traffic failover steps.</li>
+              <li><strong>Improve:</strong> Systemic action items, new alerts, and automated tests.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>Sunny Saurabh • Principal DevOps &amp; SRE Portfolio</span>
+      <a href="./index.html" class="link-emerald">← Return to Main Profile</a>
+    </div>
+  </footer>
+
+  <!-- Interactive Tab Switching, Copy Button & Search Filter Script -->
+  <script>
+    function openDoc(docId) {
+      const articles = document.querySelectorAll('.doc-article');
+      articles.forEach(article => article.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.doc-nav-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      const targetArticle = document.getElementById(docId);
+      if (targetArticle) {
+        targetArticle.classList.add('active');
+      }
+
+      const targetBtn = document.querySelector(`.doc-nav-btn[data-target="${docId}"]`);
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+      }
+    }
+
+    function filterDocs() {
+      const query = document.getElementById('docSearch').value.toLowerCase();
+      const groups = document.querySelectorAll('.topic-group');
+
+      groups.forEach(group => {
+        const topicName = group.getAttribute('data-topic').toLowerCase();
+        const buttons = group.querySelectorAll('.doc-nav-btn');
+        let hasVisibleBtn = false;
+
+        buttons.forEach(btn => {
+          const text = btn.textContent.toLowerCase();
+          if (text.includes(query) || topicName.includes(query)) {
+            btn.style.display = 'block';
+            hasVisibleBtn = true;
+          } else {
+            btn.style.display = 'none';
+          }
+        });
+
+        group.style.display = hasVisibleBtn ? 'block' : 'none';
+      });
+    }
+
+    function copyCode(button) {
+      const pre = button.closest('.code-wrapper').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const originalText = button.innerText;
+        button.innerText = 'Copied!';
+        setTimeout(() => {
+          button.innerText = originalText;
+        }, 1500);
+      });
+    }
+  </script>
+
+</body>
+</html>
