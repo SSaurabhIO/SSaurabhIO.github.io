@@ -39,6 +39,7 @@
       font-family: var(--font-sans);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -48,6 +49,7 @@
 
     .container {
       max-width: 1200px;
+      width: 100%;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -172,6 +174,7 @@
     /* Section Headers */
     .section-block {
       margin-bottom: 56px;
+      width: 100%;
     }
 
     .section-header {
@@ -227,6 +230,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .card:hover {
@@ -322,14 +326,15 @@
     /* Knowledge Base / Multi-Topic Docs Workspace */
     .docs-workspace {
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 280px minmax(0, 1fr);
       gap: 24px;
       align-items: start;
+      width: 100%;
     }
 
     @media (max-width: 840px) {
       .docs-workspace {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -341,6 +346,7 @@
       padding: 16px;
       position: sticky;
       top: 84px;
+      min-width: 0;
     }
 
     @media (max-width: 840px) {
@@ -422,6 +428,9 @@
       border-radius: 12px;
       padding: 32px;
       min-height: 460px;
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
     }
 
     @media (max-width: 600px) {
@@ -432,6 +441,8 @@
 
     .doc-article {
       display: none;
+      width: 100%;
+      min-width: 0;
     }
 
     .doc-article.active {
@@ -466,6 +477,7 @@
       margin-bottom: 16px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-color);
+      overflow-wrap: break-word;
     }
 
     .doc-article h3 {
@@ -490,6 +502,7 @@
       font-size: 0.925rem;
       color: var(--text-secondary);
       margin-bottom: 14px;
+      overflow-wrap: break-word;
     }
 
     .doc-article ul, .doc-article ol {
@@ -500,6 +513,7 @@
 
     .doc-article li {
       margin-bottom: 8px;
+      overflow-wrap: break-word;
     }
 
     .doc-article code {
@@ -509,6 +523,7 @@
       color: #e2e8f0;
       padding: 2px 6px;
       border-radius: 4px;
+      word-break: break-word;
     }
 
     /* Code Blocks with Copy Header */
@@ -517,6 +532,8 @@
       border: 1px solid var(--border-color);
       border-radius: 8px;
       margin: 12px 0 18px 0;
+      width: 100%;
+      max-width: 100%;
       overflow: hidden;
     }
 
@@ -553,6 +570,8 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       color: #e2e8f0;
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       line-height: 1.55;
       margin: 0;
@@ -565,6 +584,8 @@
       padding: 14px 16px;
       font-family: var(--font-mono);
       font-size: 0.8rem;
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       margin: 16px 0;
     }
@@ -805,8 +826,7 @@
             <h4>3. Base64-Encode the CSR</h4>
             <div class="code-wrapper">
               <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-              <pre>cat dev-user.csr | base64 | tr -d "
-"</pre>
+              <pre>cat dev-user.csr | base64 | tr -d "\n"</pre>
             </div>
 
             <h4>4. Create a Kubernetes CertificateSigningRequest Manifest</h4>
@@ -819,8 +839,7 @@ kind: CertificateSigningRequest
 metadata:
   name: dev-user-csr
 spec:
-  request: $(cat dev-user.csr | base64 | tr -d "
-")
+  request: $(cat dev-user.csr | base64 | tr -d "\n")
   signerName: kubernetes.io/kube-apiserver-client
   expirationSeconds: 86400  # one day
   usages:
