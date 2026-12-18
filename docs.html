@@ -751,12 +751,15 @@
           />
 
           <!-- TOPIC 1: Kubernetes & Cloud Governance -->
-          <div class="topic-group" data-topic="Kubernetes & Cloud Security RBAC">
+          <div class="topic-group" data-topic="Kubernetes & Cloud Security RBAC OIDC Zitadel">
             <div class="topic-label">
               <span>Topic 01 // Kubernetes &amp; Cloud</span>
             </div>
             <button class="doc-nav-btn active" data-target="doc-k8s-users" onclick="openDoc('doc-k8s-users')">
-              Add New Users &amp; Groups to Kubernetes Cluster
+              Kubernetes Authentication via Certificate
+            </button>
+            <button class="doc-nav-btn" data-target="doc-k8s-oidc-zitadel" onclick="openDoc('doc-k8s-oidc-zitadel')">
+              Kubernetes Authentication via OIDC with Zitadel
             </button>
             <button class="doc-nav-btn" data-target="doc-k8s-capacity" onclick="openDoc('doc-k8s-capacity')">
               EKS Capacity &amp; FinOps Automation
@@ -1070,12 +1073,178 @@ echo "Success! Created '${KUBECONFIG_FILE}' with default namespace '${DEFAULT_NS
           </article>
 
           <!-- ========================================================= -->
-          <!-- DOC 1: EKS Capacity & FinOps Automation                   -->
+          <!-- DOC 1: Kubernetes OIDC Authentication & Group RBAC Guide  -->
+          <!-- ========================================================= -->
+          <article id="doc-k8s-oidc-zitadel" class="doc-article">
+            <div class="doc-meta-bar">
+              <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
+              <span class="doc-updated">Doc ID: K8S-002 • OIDC Federation &amp; Zitadel</span>
+            </div>
+            <h2>Kubernetes OIDC Authentication &amp; Group RBAC Setup Guide</h2>
+            <p>
+              This guide provides the complete end-to-end steps to configure OpenID Connect (OIDC) authentication for a Kubernetes cluster (Docker Desktop) using <strong>Zitadel</strong> as the Identity Provider, <code>kubelogin</code> for CLI browser authentication, and Kubernetes Role-Based Access Control (RBAC) for group-level authorization.
+            </p>
+
+            <h3>Phase 1: Configure Zitadel (OIDC Identity Provider)</h3>
+            <ol>
+              <li>
+                <strong>Create a Zitadel Instance:</strong> Sign into the Zitadel Cloud Portal and create a Free instance (Provide name like <code>K8S</code> and region). Open your instance URL (<code>https://&lt;your-instance&gt;.zitadel.cloud</code>) and sign in as the instance administrator.
+              </li>
+              <li>
+                <strong>Create a Project:</strong> Navigate to <strong>Projects → click New</strong> → name it like <code>Kubernetes</code>. Open the project's General settings, enable <strong>"Return user roles during authentication"</strong>, and click <strong>Save</strong>.
+              </li>
+              <li>
+                <strong>Create a Role (with Group):</strong> Go to the <strong>Roles</strong> tab inside your project and click <strong>New</strong>. Enter the Key (e.g., <code>developers</code>), Display Name (<code>developers</code>), and Group name (<code>developers</code>), then click <strong>Save</strong>.
+              </li>
+              <li>
+                <strong>Create a Native OIDC Application:</strong> Go to <strong>Applications</strong> inside your project → click <strong>New</strong>. Select Name: <code>Kube</code>, Type: <code>Native</code>, and Authentication Method: <code>PKCE</code>. Under Redirect Settings, add <code>http://localhost:8000</code> and <code>http://localhost:18000</code> (enable <strong>Development Mode</strong>). Click on <strong>create</strong> to create the application.
+              </li>
+              <li>
+                <strong>Application Configuration and Settings:</strong> Select the application and under Token Settings, enable <strong>"User roles inside ID Token"</strong> and <strong>"Include user's profile info in the ID Token"</strong>, then click <strong>Save</strong>. Copy your <strong>Client ID</strong> and <strong>Issuer URL</strong> (<code>https://&lt;your-instance&gt;.zitadel.cloud</code>).
+              </li>
+              <li>
+                <strong>Create a User &amp; Assign the Role:</strong> Navigate to <strong>Users</strong> → create a user (e.g., <code>abc</code>) with a password and verified email. Return to your project's <strong>Role Assignments</strong> tab, click <strong>New</strong>, select user <code>abc</code>, check <code>developers</code>, and click <strong>Save</strong>.
+              </li>
+              <li>
+                <strong>Create action (for Group authentication in Kubernetes):</strong> Navigate to <strong>Actions</strong>. Click on <strong>New</strong>. Provide a name for Action like <code>groupsClaim</code> and the JavaScript function below to publish group details in the token:
+              </li>
+            </ol>
+
+            <div class="code-wrapper">
+              <div class="code-header"><span>javascript — Action: groupsClaim</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>function groupsClaim(ctx, api) {
+  if (ctx.v1.user.grants === undefined || ctx.v1.user.grants.count == 0) {
+    return;
+  }
+  let groups = [];
+  ctx.v1.user.grants.grants.forEach((claim) =&gt; {
+    claim.roles.forEach((role) =&gt; {
+      if (groups.indexOf(role) === -1) {
+        groups.push(role);
+      }
+    });
+  });
+  api.v1.claims.setClaim('groups', groups);
+}</pre>
+            </div>
+
+            <p>
+              Then scroll down to <strong>Flows</strong>. Select <strong>"Complement Token"</strong> from the drop down. Add both triggers <strong>"Pre access token creation"</strong> and <strong>"Pre Userinfo creation"</strong> for the Action created (<code>groupsClaim</code>) above.
+            </p>
+
+            <h3>Phase 2: Configure Kubernetes (<code>kube-apiserver</code>)</h3>
+            <p>
+              Configure <code>kube-apiserver</code> inside Docker Desktop's control plane container to validate JWTs issued by Zitadel and map username and group claims.
+            </p>
+
+            <h4>1. Enter the Control Plane Container &amp; Back Up the Manifest</h4>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>docker exec -it desktop-control-plane bash
+cp /etc/kubernetes/manifests/kube-apiserver.yaml /tmp/kube-apiserver.yaml.bak</pre>
+            </div>
+
+            <h4>2. Add OIDC Flags to <code>/etc/kubernetes/manifests/kube-apiserver.yaml</code></h4>
+            <p>
+              Open the file with <code>vi</code> and add these double-quoted flags under <code>spec.containers.command</code> (matching the existing 4-space indentation):
+            </p>
+            <div class="code-wrapper">
+              <div class="code-header"><span>yaml — kube-apiserver.yaml</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>    - "--oidc-issuer-url=https://&lt;your-instance&gt;.zitadel.cloud"
+    - "--oidc-client-id=&lt;YOUR_ZITADEL_CLIENT_ID&gt;"
+    - "--oidc-username-claim=preferred_username"
+    - "--oidc-username-prefix=-"
+    - "--oidc-groups-claim=groups"
+    - "--oidc-groups-prefix=oidc:" # in case you want to prefix group with oidc</pre>
+            </div>
+
+            <h4>3. Exit &amp; Verify Restart</h4>
+            <p>
+              Save and exit <code>vi</code> (<code>:wq</code>), type <code>exit</code>, and wait ~20 seconds for the static pod to restart:
+            </p>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>kubectl get pods -n kube-system</pre>
+            </div>
+
+            <h3>Phase 3: Create RBAC Permissions for the Group</h3>
+            <p>
+              Bind your Zitadel role (<code>oidc:dev-team</code> or <code>oidc:developers</code> matching your Role Key) to a namespace-scoped <code>Role</code> inside the <code>dev</code> namespace so any developer assigned to the role in Zitadel inherits access automatically:
+            </p>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre># 1. Create the 'dev' namespace
+kubectl create namespace dev --dry-run=client -o yaml | kubectl apply -f -
+
+# 2. Create a namespace-scoped Role (or reuse Kubernetes' built-in 'edit' ClusterRole)
+cat &lt;&lt;EOF | kubectl apply -f -
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dev-namespace-role
+  namespace: dev
+rules:
+- apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+  resources: ["pods", "deployments", "services", "configmaps", "secrets", "jobs", "ingresses"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+EOF
+
+# 3. Bind the Role to the Zitadel group ('oidc:' prefix + role key)
+kubectl create rolebinding oidc-dev-team   --role=dev-namespace-role   --group=oidc:dev-team   --namespace=dev</pre>
+            </div>
+
+            <h3>Phase 4: Configure <code>kubelogin</code> on the Client Machine</h3>
+            <ol>
+              <li>
+                <strong>Install kubelogin:</strong> Install via Homebrew on macOS (<code>brew install int128/kubelogin/kubelogin</code>) or Winget on Windows (<code>winget install int128.kubelogin</code>).
+              </li>
+              <li>
+                <strong>Add OIDC Credentials to Your Local kubeconfig:</strong>
+              </li>
+            </ol>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre>kubectl config set-credentials abc   --exec-api-version=client.authentication.k8s.io/v1beta1   --exec-command=kubectl   --exec-arg=oidc-login   --exec-arg=get-token   --exec-arg=--oidc-issuer-url=https://&lt;your-instance&gt;.zitadel.cloud   --exec-arg=--oidc-client-id=&lt;YOUR_ZITADEL_CLIENT_ID&gt;   --exec-arg=--oidc-extra-scope=email   --exec-arg=--oidc-extra-scope=profile</pre>
+            </div>
+
+            <ol start="3">
+              <li>
+                <strong>Verify Authentication &amp; Authorization:</strong>
+              </li>
+            </ol>
+            <div class="code-wrapper">
+              <div class="code-header"><span>shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre># Opens browser to log into Zitadel and lists pods in 'dev' (Should succeed)
+kubectl get pods -n dev --user=abc
+
+# Verify isolation in restricted namespaces (Should return Forbidden for User "abc")
+kubectl get pods -n kube-system --user=abc</pre>
+            </div>
+
+            <h3>Key Troubleshooting Takeaways</h3>
+            <ul>
+              <li>
+                <strong>YAML Quoting:</strong> Always wrap <code>--oidc-*</code> flags in double quotes (<code>"--oidc-..."</code>) inside <code>kube-apiserver.yaml</code> so colons (<code>:</code> and <code>https://</code>) are parsed as strings rather than YAML key-value objects.
+              </li>
+              <li>
+                <strong>Zitadel Role Group Field:</strong> When creating a Role in Zitadel, ensure the <strong>Group</strong> field and <strong>Role Assignments</strong> are properly populated so Zitadel embeds the role claim into the ID token.
+              </li>
+              <li>
+                <strong>Token Caching:</strong> Whenever you update user roles or token settings in Zitadel, delete <code>~/.kube/cache/oidc-login</code> so <code>kubelogin</code> fetches a fresh JWT.
+              </li>
+              <li>
+                <strong>JWT Inspection:</strong> Run <code>kubectl oidc-login get-token ...</code> and Base64-decode the middle JWT payload segment to inspect exact claims (<code>preferred_username</code> and <code>roles</code>) when debugging RBAC.
+              </li>
+            </ul>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- DOC 2: EKS Capacity & FinOps Automation                   -->
           <!-- ========================================================= -->
           <article id="doc-k8s-capacity" class="doc-article">
             <div class="doc-meta-bar">
               <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
-              <span class="doc-updated">Doc ID: K8S-002 • Updated Dec 2026</span>
+              <span class="doc-updated">Doc ID: K8S-003 • Updated Dec 2026</span>
             </div>
             <h2>Multi-Account EKS Capacity &amp; FinOps Automation</h2>
             <p>
@@ -1102,12 +1271,12 @@ echo "Success! Created '${KUBECONFIG_FILE}' with default namespace '${DEFAULT_NS
           </article>
 
           <!-- ========================================================= -->
-          <!-- DOC 2: OPA Ingress & Guardrail Policies                   -->
+          <!-- DOC 3: OPA Ingress & Guardrail Policies                   -->
           <!-- ========================================================= -->
           <article id="doc-k8s-opa" class="doc-article">
             <div class="doc-meta-bar">
               <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
-              <span class="doc-updated">Doc ID: K8S-003 • Updated Dec 2026</span>
+              <span class="doc-updated">Doc ID: K8S-004 • Updated Dec 2026</span>
             </div>
             <h2>OPA Ingress &amp; Policy-as-Code Guardrails</h2>
             <p>
@@ -1129,12 +1298,12 @@ echo "Success! Created '${KUBECONFIG_FILE}' with default namespace '${DEFAULT_NS
           </article>
 
           <!-- ========================================================= -->
-          <!-- DOC 3: Placeholder Template for Additional Topic Docs     -->
+          <!-- DOC 4: Placeholder Template for Additional Topic Docs     -->
           <!-- ========================================================= -->
           <article id="doc-k8s-template" class="doc-article">
             <div class="doc-meta-bar">
               <span class="doc-category-badge">Topic 01 // Kubernetes &amp; Cloud</span>
-              <span class="doc-updated">Doc ID: K8S-004 • Template Placeholder</span>
+              <span class="doc-updated">Doc ID: K8S-005 • Template Placeholder</span>
             </div>
             <h2>[Placeholder] Topic Document Title</h2>
             <p>
@@ -1161,7 +1330,7 @@ echo "Success! Created '${KUBECONFIG_FILE}' with default namespace '${DEFAULT_NS
           </article>
 
           <!-- ========================================================= -->
-          <!-- DOC 4: MCP Pull Request Sanitizer                         -->
+          <!-- DOC 5: MCP Pull Request Sanitizer                         -->
           <!-- ========================================================= -->
           <article id="doc-ai-pr-sanitizer" class="doc-article">
             <div class="doc-meta-bar">
@@ -1188,7 +1357,7 @@ echo "Success! Created '${KUBECONFIG_FILE}' with default namespace '${DEFAULT_NS
           </article>
 
           <!-- ========================================================= -->
-          <!-- DOC 5: Tier-1 RAG Slack Responder                         -->
+          <!-- DOC 6: Tier-1 RAG Slack Responder                         -->
           <!-- ========================================================= -->
           <article id="doc-ai-rag-bot" class="doc-article">
             <div class="doc-meta-bar">
@@ -1209,7 +1378,7 @@ echo "Success! Created '${KUBECONFIG_FILE}' with default namespace '${DEFAULT_NS
           </article>
 
           <!-- ========================================================= -->
-          <!-- DOC 6: Placeholder Template for SRE Topic                 -->
+          <!-- DOC 7: Placeholder Template for SRE Topic                 -->
           <!-- ========================================================= -->
           <article id="doc-sre-template" class="doc-article">
             <div class="doc-meta-bar">
