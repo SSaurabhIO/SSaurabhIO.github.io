@@ -1,0 +1,34 @@
+[
+  {
+    "id": "k8s-users-x509",
+    "docId": "Doc ID: K8S-001",
+    "topic": "Topic 01 // Kubernetes Authentication",
+    "title": "K8S Authentication with Ceritificate",
+    "file": "docs/authentication_with_cerificate.md",
+    "updated": "K8S Authentication with Ceritificate",
+    "tags": [
+      "kubernetes",
+      "csr",
+      "x509",
+      "openssl",
+      "rbac",
+      "kubeconfig"
+    ]
+  },
+  {
+    "id": "k8s-oidc-zitadel",
+    "docId": "Doc ID: K8S-002",
+    "topic": "Topic 01 // Kubernetes Authentication",
+    "title": "K8S Authentication with OIDC with Zitadel",
+    "file": "docs/authentication_with_oidc_zitadel.md",
+    "updated": "OIDC Federation & Zitadel",
+    "tags": [
+      "kubernetes",
+      "oidc",
+      "zitadel",
+      "kubelogin",
+      "rbac",
+      "sso"
+    ]
+  }
+]
