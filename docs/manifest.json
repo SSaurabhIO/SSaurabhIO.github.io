@@ -30,5 +30,23 @@
       "rbac",
       "sso"
     ]
+  },
+  {
+    "id": "eks-irsa-oidc",
+    "docId": "Doc ID: K8S-003",
+    "topic": "Topic 01 // Kubernetes Authentication",
+    "title": "K8S Pod Authentication with IRSA",
+    "file": "docs/docs/eks-irsa-oidc.md",
+    "updated": "Pod authentication with IRSA",
+    "tags": [
+      "kubernetes",
+      "oidc",
+      "irsa",
+      "sts",
+      "sso",
+      "iam",
+      "serviceaccount",
+      "cross-account"
+    ]
   }
 ]
