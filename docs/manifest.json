@@ -36,7 +36,7 @@
     "docId": "Doc ID: K8S-003",
     "topic": "Topic 01 // Kubernetes Authentication",
     "title": "K8S Pod Authentication with IRSA",
-    "file": "docs/docs/eks-irsa-oidc.md",
+    "file": "docs/eks-irsa-oidc.md",
     "updated": "Pod authentication with IRSA",
     "tags": [
       "kubernetes",
