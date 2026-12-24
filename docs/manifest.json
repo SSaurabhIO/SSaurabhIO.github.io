@@ -48,5 +48,21 @@
       "serviceaccount",
       "cross-account"
     ]
+  },
+  {
+    "id": "k8s-sa-auth-deepdive",
+    "docId": "K8S-004",
+    "title": "ServiceAccount Authentication Deep Dive",
+    "file": "docs/k8s-serviceaccount-auth-deepdive.md",
+    "updated": "Dec 2026",
+    "tags": [
+      "kubernetes",
+      "serviceaccount",
+      "jwt",
+      "tokenrequest",
+      "kubelet",
+      "oidc",
+      "security"
+    ]
   }
 ]
