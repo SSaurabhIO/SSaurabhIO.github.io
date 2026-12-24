@@ -51,10 +51,11 @@
   },
   {
     "id": "k8s-sa-auth-deepdive",
-    "docId": "K8S-004",
+    "docId": "Doc ID: K8S-004",
+    "topic": "Topic 01 // Kubernetes Authentication",
     "title": "ServiceAccount Authentication Deep Dive",
     "file": "docs/k8s-serviceaccount-auth-deepdive.md",
-    "updated": "Dec 2026",
+    "updated": "Service Account authentication",
     "tags": [
       "kubernetes",
       "serviceaccount",
